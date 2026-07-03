@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./loaders.css" />
+    <title>Loading Screen Lab · Supreme Configurator</title>
+  </head>
+  <body class="lab">
+    <header class="lab-header">
+      <a class="brand" href="./index.html" aria-label="Supreme Group">
+        <img class="brand-logo" src="./logo.svg" alt="Supreme Group" />
+      </a>
+      <div class="lab-heading">
+        <p class="lab-eyebrow">Loading Screen Lab</p>
+        <h1 class="lab-title">Pick a loading animation</h1>
+        <p class="lab-note">
+          Ten ideas for the configurator's 3D loading time. Click any one to preview it, scrub the
+          progress to inspect every state, then press <strong>★ Pick this</strong> on your favourite.
+        </p>
+      </div>
+    </header>
+
+    <main class="lab-grid" id="menu"><!-- buttons injected by loaders.js --></main>
+
+    <section class="viewer" id="viewer" hidden>
+      <canvas id="cv"></canvas>
+      <div class="v-top">
+        <span id="loaderName"></span>
+        <span id="pct">0%</span>
+      </div>
+      <div class="v-controls">
+        <button id="btnAuto">Auto: On</button>
+        <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Scrub progress" />
+        <button id="btnRestart">Restart</button>
+        <button id="btnPick">★ Pick this</button>
+        <button id="btnClose">Close ✕</button>
+      </div>
+    </section>
+
+    <script src="./loaders.js"></script>
+  </body>
+</html>

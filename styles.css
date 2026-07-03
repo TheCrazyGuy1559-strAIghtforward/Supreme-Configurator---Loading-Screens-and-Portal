@@ -1,0 +1,208 @@
+/* Self-hosted Manrope (no external connections) */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/manrope-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('./fonts/manrope-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./fonts/manrope-700.woff2') format('woff2');
+}
+
+:root {
+  --ink: #0b0b0b;
+  --muted: #757575;
+  --blue: #0067b1;
+  --blue-strong: #006abc;
+  --cyan: #00aeef;
+  --white: #ffffff;
+  --black: #000000;
+  --line: #e1e1e1;
+  --font: 'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  --radius-box: 30px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ---- Header: logo top-left, banner text centered ---- */
+.site-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 22px 40px;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand-logo {
+  height: 34px;
+  width: auto;
+  display: block;
+}
+
+.banner {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--blue-strong);
+  white-space: nowrap;
+}
+
+/* ---- Main stage: video | center text | video (videos smaller & lower) ---- */
+.stage {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr minmax(320px, 560px) 1fr;
+  grid-template-rows: 1fr;
+  align-items: center;
+  gap: clamp(20px, 3vw, 56px);
+  padding: clamp(24px, 4vw, 64px);
+  max-width: 1500px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.video-box {
+  width: 100%;
+  max-width: clamp(220px, 24vw, 360px); /* smaller than before */
+  aspect-ratio: 4 / 3;
+  justify-self: center;
+  align-self: end; /* sit lower than the centered text */
+  margin-bottom: clamp(16px, 7vh, 80px);
+  background: var(--black);
+  border-radius: var(--radius-box);
+  overflow: hidden;
+}
+
+.video-box video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* black bars blend into the black box — no cropping */
+  display: block;
+  background: var(--black);
+}
+
+/* ---- Center text block ---- */
+.intro {
+  align-self: center;
+  text-align: center;
+  max-width: 44ch;
+  margin-inline: auto;
+}
+
+.intro-eyebrow {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--blue-strong);
+  margin-bottom: 12px;
+}
+
+.intro-title {
+  font-size: clamp(2rem, 1.2rem + 3vw, 3.6rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+}
+
+.intro-text {
+  margin-top: 16px;
+  font-size: clamp(0.95rem, 0.9rem + 0.3vw, 1.1rem);
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.intro-points {
+  list-style: none;
+  margin: 22px auto 0;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+}
+
+.intro-points li {
+  position: relative;
+  padding-left: 22px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.intro-points li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cyan);
+}
+
+/* ---- Stack on narrow screens ---- */
+@media (max-width: 900px) {
+  .site-header {
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px 20px;
+  }
+  .banner {
+    position: static;
+    transform: none;
+  }
+  .stage {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    justify-items: center;
+    gap: 28px;
+    padding: 28px 20px;
+  }
+  .intro {
+    order: -1; /* title above the videos when stacked */
+    align-self: auto;
+    max-width: 40ch;
+  }
+  .video-box {
+    align-self: auto;
+    margin-bottom: 0;
+    max-width: 520px;
+    width: 100%;
+  }
+}
